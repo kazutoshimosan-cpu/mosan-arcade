@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#213937">
+  <title>Supper Break — A Thanksgiving Escape</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main id="theatre" aria-label="Supper Break, a Thanksgiving escape game">
+    <canvas id="print" width="1280" height="800" tabindex="0" aria-describedby="instructions">Help a turkey escape the farmer. An HTML Canvas browser is required.</canvas>
+    <p id="instructions" class="spoken">Press Enter to start. Move with Left and Right or A and D. Jump with Up or W, hold Down or S to duck, and press Space to dash. With a mouse, steer by pointing, left click to jump, hold the right button to duck or click the middle button to dash. The controls along the bottom can also be clicked. Press H for the field guide, P to pause and M for sound.</p>
+    <p id="announcer" class="spoken" role="status" aria-live="polite"></p>
+  </main>
+  <script src="course.js"></script>
+  <script src="chase.js"></script>
+  <script src="scenery.js"></script>
+  <script src="props.js"></script>
+  <script src="characters.js"></script>
+  <script src="ink.js"></script>
+  <script src="poster.js"></script>
+  <script src="playfield.js"></script>
+  <script src="sound.js"></script>
+  <script src="controls.js"></script>
+  <script src="run.js"></script>
+</body>
+</html>

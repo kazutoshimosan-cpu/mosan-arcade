@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tidewood.css">
+  <title>Tidewood — Island Survival</title>
+  <script defer src="island-art.js"></script>
+  <script defer src="survival.js"></script>
+  <script defer src="castaway-art.js"></script>
+  <script defer src="field-renderer.js"></script>
+  <script defer src="soundscape.js"></script>
+  <script defer src="expedition.js"></script>
+</head>
+<body>
+  <main id="viewport" aria-label="Tidewood">
+    <div id="stage">
+      <canvas id="island" width="1280" height="800" aria-label="A castaway on Tidewood Island"></canvas>
+      <section id="title-screen" class="title-screen" aria-labelledby="game-title">
+        <div class="title-panel">
+          <div class="field-mark" aria-hidden="true"><i></i><span>THE CASTAWAY'S LOG</span></div>
+          <h1 id="game-title">TIDEWOOD</h1>
+          <p class="subtitle">Five nights on a wild island</p>
+          <p class="premise">The sea gave you shore. Keep a fire through the dark and reach the sixth dawn.</p>
+          <button id="start-button" class="primary-action"><span>Begin survival</span><span aria-hidden="true">↗</span></button>
+          <ul class="control-guide" aria-label="Controls">
+            <li><kbd>W A S D</kbd><span>Move</span><kbd>Shift</kbd><span>Sprint</span></li>
+            <li><kbd>E</kbd><span>Gather</span><kbd>Space</kbd><span>Swing</span></li>
+            <li><kbd>B</kbd><span>Build</span><kbd>F</kbd><span>Eat</span></li>
+          </ul>
+        </div>
+        <div class="title-location"><span></span>TIDEWOOD ISLAND <b>✦</b> NORTH COVE</div>
+      </section>
+      <section id="hud" aria-label="Survival status" hidden>
+        <header class="hud-top">
+          <div class="day-block plate">
+            <span class="hud-island">TIDEWOOD</span>
+            <strong id="day-label">Day 01</strong>
+          </div>
+          <div class="vitals plate">
+            <div class="vital">
+              <span class="vital-icon heart" aria-hidden="true">♥</span>
+              <div><div class="vital-label">HEALTH <output id="health-value">100</output></div><div class="meter"><i id="health-meter"></i></div></div>
+            </div>
+            <div class="vital">
+              <span class="vital-icon hunger" aria-hidden="true">◆</span>
+              <div><div class="vital-label">HUNGER <output id="hunger-value">100</output></div><div class="meter"><i id="hunger-meter"></i></div></div>
+            </div>
+          </div>
+          <div class="clock plate">
+            <canvas id="clock-face" width="52" height="52" aria-hidden="true"></canvas>
+            <div><strong id="clock-period">Daylight</strong><span id="clock-value">01:30 to dusk</span></div>
+          </div>
+          <button id="mute-button" class="quiet-button plate" aria-label="Mute sound" title="Toggle sound (M)">♪</button>
+        </header>
+        <div id="day-flash" class="day-flash" hidden></div>
+        <div class="hud-bottom">
+          <div id="field-notice" class="field-notice" aria-live="polite"></div>
+          <div id="field-hint" class="field-hint"></div>
+          <div class="pocket-row">
+            <div class="inventory plate" aria-label="Inventory">
+              <div class="pocket"><canvas class="item-art" data-item="wood" width="38" height="38" aria-hidden="true"></canvas><div><small>WOOD</small><output id="wood-count">0</output></div></div>
+              <div class="pocket"><canvas class="item-art" data-item="stone" width="38" height="38" aria-hidden="true"></canvas><div><small>STONE</small><output id="stone-count">0</output></div></div>
+              <div class="pocket"><canvas class="item-art" data-item="berries" width="38" height="38" aria-hidden="true"></canvas><div><small>BERRIES</small><output id="berries-count">0</output></div></div>
+            </div>
+            <button id="build-button" class="build-toggle plate" aria-controls="build-menu" aria-expanded="false"><kbd>B</kbd> Build</button>
+          </div>
+        </div>
+        <section id="build-menu" class="build-menu plate" aria-label="Build menu" hidden>
+          <header><strong>Build</strong><span>CHOOSE A RECIPE</span></header>
+          <button id="build-fire"><kbd>1</kbd><span><strong>Campfire</strong><small>Light, warmth and shelter from wolves</small></span><b>5 wood · 3 stone</b></button>
+          <button id="build-shelter"><kbd>2</kbd><span><strong>Shelter</strong><small>Sleep through the night</small></span><b>10 wood</b></button>
+          <button id="build-torch"><kbd>3</kbd><span><strong>Torch</strong><small>Carry light for 70 seconds</small></span><b>2 wood</b></button>
+        </section>
+        <div class="field-keys"><kbd>P</kbd> Pause <kbd>F</kbd> Eat</div>
+      </section>
+      <section id="end-screen" class="end-screen" aria-labelledby="result-title" hidden>
+        <div class="result-panel plate">
+          <p id="result-label" class="result-label"></p>
+          <h2 id="result-title"></h2>
+          <p id="result-detail"></p>
+          <button id="restart-button" class="primary-action"><span>Try again</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

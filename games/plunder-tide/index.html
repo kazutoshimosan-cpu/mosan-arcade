@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2427">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./helm.css">
+  <title>Plunder Tide</title>
+</head>
+<body data-screen="title">
+  <canvas id="sea" aria-label="An overhead view of your ship and the Ember Keys"></canvas>
+  <div class="viewport-shade" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="chart-name"><i class="rose" aria-hidden="true"></i><span id="chart-region">The Ember Keys</span></div>
+    <div class="treasury" id="treasury" aria-label="Gold and victory progress">
+      <div class="treasury-figure"><i class="coin" aria-hidden="true"></i><strong id="gold">0</strong><small id="gold-goal">/ 1,500 G</small></div>
+      <div class="gauge gold-gauge"><span id="gold-fill"></span></div>
+    </div>
+    <div class="mast-actions">
+      <button type="button" id="mute" aria-label="Mute audio" aria-keyshortcuts="M" aria-pressed="false"><kbd>M</kbd><span>Sound on</span></button>
+      <button type="button" id="pause" aria-label="Pause voyage" aria-keyshortcuts="P"><kbd>P</kbd><span>Pause</span></button>
+    </div>
+  </header>
+
+  <main id="title-screen" aria-labelledby="game-name">
+    <p class="title-kicker"><span></span> Home port · Blackwater</p>
+    <h1 id="game-name"><span>Plunder</span><em>Tide</em></h1>
+    <p class="title-objective">Sink Navy sloops. Bank 1,500 gold at Blackwater.</p>
+    <button class="action" id="start" type="button">Set sail <span aria-hidden="true">↗</span></button>
+    <div class="title-controls" aria-label="Controls">
+      <span><kbd>W</kbd><kbd>S</kbd> Sails</span>
+      <span><kbd>A</kbd><kbd>D</kbd> Helm</span>
+      <span><kbd>Q</kbd><kbd>E</kbd> Broadsides</span>
+    </div>
+  </main>
+
+  <aside class="title-plate" aria-label="Your ship">
+    <i class="ship-mark" aria-hidden="true"></i>
+    <div><strong>The Black Tern</strong><small>Pirate brig</small></div>
+  </aside>
+
+  <div id="voyage-hud" aria-label="Voyage instruments">
+    <div id="bearing-notice" class="bearing-notice" hidden></div>
+    <div id="world-labels" class="world-labels" aria-hidden="true"></div>
+    <div id="dispatch" class="dispatch" hidden><i aria-hidden="true"></i><div><strong id="dispatch-title"></strong><span id="dispatch-detail"></span></div></div>
+
+    <section class="wind-instrument" aria-label="Wind and sails">
+      <div class="wind-dial" aria-hidden="true"><span>N</span><i id="wind-needle"></i></div>
+      <div><div class="instrument-title">Wind <strong id="wind-reading">E · 12 kn</strong></div><div id="sail-reading" class="sail-reading">Battle sails</div></div>
+    </section>
+
+    <div class="lower-hud">
+      <section class="deck" aria-label="Cannons, hull and cargo">
+        <div class="battery" id="port-battery">
+          <kbd>Q</kbd><div><span class="instrument-title">Port guns</span><strong id="port-reload">Ready</strong><div class="gauge"><span id="port-fill"></span></div></div>
+        </div>
+        <div class="ship-instruments">
+          <div class="ship-values"><span class="instrument-title">Hull <strong id="hull">100%</strong></span><span class="instrument-title cargo-title">Cargo <strong id="cargo">0 / 5</strong></span></div>
+          <div class="ship-gauges"><div class="gauge hull-gauge"><span id="hull-fill"></span></div><div id="cargo-holds" class="cargo-holds" aria-hidden="true"></div></div>
+        </div>
+        <div class="battery" id="starboard-battery">
+          <kbd>E</kbd><div><span class="instrument-title">Starboard guns</span><strong id="starboard-reload">Ready</strong><div class="gauge"><span id="starboard-fill"></span></div></div>
+        </div>
+      </section>
+
+      <figure class="chart" aria-label="Chart of the Ember Keys, with your ship, the harbor and nearby enemies">
+        <figcaption><span>Sea chart</span><strong id="harbor-distance">Harbor</strong></figcaption>
+        <canvas id="chart" width="228" height="103" aria-hidden="true"></canvas>
+      </figure>
+    </div>
+    <div class="helm-help" id="helm-help">W / S sails <b>·</b> A / D helm <b>·</b> Q / E broadsides</div>
+  </div>
+
+  <section id="report" class="report" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+    <div class="report-sheet">
+      <i class="rose" aria-hidden="true"></i>
+      <p id="report-kicker" class="report-kicker"></p>
+      <h2 id="report-title"></h2>
+      <p id="report-body"></p>
+      <dl id="report-totals"><div><dt>Gold banked</dt><dd id="report-gold"></dd></div><div><dt>Ships sunk</dt><dd id="report-sunk"></dd></div></dl>
+      <button id="report-action" class="action" type="button"></button>
+      <p id="report-keys" class="report-keys"></p>
+    </div>
+  </section>
+
+  <p class="reader-only" id="announcement" role="status" aria-live="polite"></p>
+  <noscript><p class="script-error">Enable JavaScript to set sail in Plunder Tide.</p></noscript>
+  <script defer src="./src/world.js"></script>
+  <script defer src="./src/islands-and-port.js"></script>
+  <script defer src="./src/ships-and-cannon.js"></script>
+  <script defer src="./src/sea-renderer.js"></script>
+  <script defer src="./src/soundscape.js"></script>
+  <script defer src="./src/preview-voyages.js"></script>
+  <script defer src="./src/helm-instruments.js"></script>
+  <script defer src="./src/captain.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151122">
+  <title>EMBER CLASH</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./screen.css">
+  <script defer src="./src/combat.js"></script>
+  <script defer src="./src/controls.js"></script>
+  <script defer src="./src/audio.js"></script>
+  <script defer src="./src/stage.js"></script>
+  <script defer src="./src/fighters.js"></script>
+  <script defer src="./src/effects.js"></script>
+  <script defer src="./src/presentation.js"></script>
+  <script defer src="./src/scenes.js"></script>
+  <script defer src="./src/game.js"></script>
+</head>
+<body>
+  <main id="cabinet" aria-label="Ember Clash, a local two-player fighting game">
+    <canvas id="screen" width="1280" height="800" aria-label="Pyra and Marin duel on the roof of a shrine"></canvas>
+    <button id="action" type="button">Start duel</button>
+    <button id="sound" type="button" aria-label="Toggle sound">Sound</button>
+    <p id="announce" role="status" class="visually-hidden"></p>
+    <p class="visually-hidden">Player one: A and D to move, W to jump, S to guard, F to jab, G to kick, H for the special. Player two: arrow keys to move, jump and guard, K to jab, L to kick, O for the special. Press M to toggle sound and R to rematch.</p>
+  </main>
+</body>
+</html>

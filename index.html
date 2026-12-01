@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mosan arcade — AIが作った小さなブラウザゲーム集</title>
+<meta name="description" content="mosan game studio の小さなブラウザゲーム置き場。インストール不要、そのまま遊べます。">
+<style>
+  :root{ --bg:#10151c; --card:#1a222d; --ink:#f2ede3; --muted:#9aa7b4; --accent:#d64541; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}
+  header{padding:56px 20px 8px;text-align:center}
+  header .kicker{color:var(--muted);letter-spacing:.35em;font-size:12px;text-transform:uppercase}
+  header h1{margin:10px 0 6px;font-size:42px;letter-spacing:.04em}
+  header h1 .dot{color:var(--accent)}
+  header p{color:var(--muted);margin:0 auto;max-width:560px;line-height:1.8;font-size:14px}
+  main{max-width:1080px;margin:0 auto;padding:32px 20px 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);
+    display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+  .card .body{padding:16px 18px 18px}
+  .card h2{margin:0 0 6px;font-size:19px;letter-spacing:.03em}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .card .play{margin-top:12px;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em}
+  footer{padding:18px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">mosan game studio</div>
+  <h1>mosan arcade<span class="dot">.</span></h1>
+  <p>AIとの共同制作で生まれた、小さなブラウザゲームの置き場。<br>インストール不要、クリックですぐ遊べます（PC・キーボード操作推奨）。</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="games/plunder-tide/">
+      <img src="img/plunder-tide.jpg" alt="PLUNDER TIDE">
+      <div class="body">
+        <h2>PLUNDER TIDE</h2>
+        <p>海賊船で群島を帆走し、海軍スループを沈めて財宝を回収。母港で換金して1,500Gを目指す海戦ゲーム。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+    <a class="card" href="games/ember-clash/">
+      <img src="img/ember-clash.jpg" alt="EMBER CLASH">
+      <div class="body">
+        <h2>EMBER CLASH</h2>
+        <p>夕暮れの神社の瓦屋根で戦う格闘ゲーム。1台のキーボードで2人対戦ができます。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+    <a class="card" href="games/tidewood/">
+      <img src="img/tidewood.jpg" alt="TIDEWOOD">
+      <div class="body">
+        <h2>TIDEWOOD</h2>
+        <p>無人島に流れ着いた漂流者のサバイバル。昼に備えて夜をしのぎ、6日目の朝の救助船を目指す。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+    <a class="card" href="games/span-and-smash/">
+      <img src="img/span-and-smash.jpg" alt="SPAN & SMASH">
+      <div class="body">
+        <h2>SPAN &amp; SMASH</h2>
+        <p>採石場で橋や台車を組み、重力を入れて試す2D物理サンドボックス。壊れたら巻き戻して作り直せます。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+    <a class="card" href="games/tideline-air-mail/">
+      <img src="img/tideline-air-mail.jpg" alt="Tideline Air Mail">
+      <div class="body">
+        <h2>Tideline Air Mail</h2>
+        <p>双発郵便機で島々を結ぶフライトゲーム。7つの中継リングでスタンプを集め、滑走路への着陸を目指す。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+    <a class="card" href="games/supper-break/">
+      <img src="img/supper-break.jpg" alt="Supper Break">
+      <div class="body">
+        <h2>Supper Break</h2>
+        <p>感謝祭の主菜に指名された七面鳥を、農場から台所の裏門まで逃がす約55秒の追跡ゲーム。</p>
+        <div class="play">PLAY →</div>
+      </div>
+    </a>
+  </div>
+</main>
+<footer>
+  どのゲームもブラウザだけで動きます。音が出るのでご注意を。<br>
+  © mosan game studio
+</footer>
+</body>
+</html>
