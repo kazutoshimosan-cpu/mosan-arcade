@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#07191d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TIDEWOOD">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="tidewood.css">
   <title>Tidewood — Island Survival</title>
   <script defer src="island-art.js"></script>
@@ -29,6 +36,7 @@
             <li><kbd>W A S D</kbd><span>Move</span><kbd>Shift</kbd><span>Sprint</span></li>
             <li><kbd>E</kbd><span>Gather</span><kbd>Space</kbd><span>Swing</span></li>
             <li><kbd>B</kbd><span>Build</span><kbd>F</kbd><span>Eat</span></li>
+            <li class="touch-hint"><span>タッチボタンでも操作できます</span></li>
           </ul>
         </div>
         <div class="title-location"><span></span>TIDEWOOD ISLAND <b>✦</b> NORTH COVE</div>
@@ -86,5 +94,31 @@
       </section>
     </div>
   </main>
+  <div id="touch-controls" aria-label="Touch controls">
+    <div class="tc-cluster tc-left">
+      <div class="tc-dpad">
+        <button type="button" class="tc-btn tc-up" data-code="KeyW" aria-label="上へ移動">▲</button>
+        <button type="button" class="tc-btn tc-left" data-code="KeyA" aria-label="左へ移動">◀</button>
+        <button type="button" class="tc-btn tc-right" data-code="KeyD" aria-label="右へ移動">▶</button>
+        <button type="button" class="tc-btn tc-down" data-code="KeyS" aria-label="下へ移動">▼</button>
+      </div>
+    </div>
+    <div class="tc-cluster tc-right">
+      <div class="tc-row">
+        <button type="button" class="tc-btn tc-act" data-code="KeyE">採取</button>
+        <button type="button" class="tc-btn tc-act" data-code="Space">振る</button>
+      </div>
+      <div class="tc-row">
+        <button type="button" class="tc-btn tc-act" data-code="ShiftLeft">走る</button>
+        <button type="button" class="tc-btn tc-act" data-code="KeyF">食べる</button>
+      </div>
+      <div class="tc-row">
+        <button type="button" class="tc-btn tc-sub" data-code="KeyB">建築</button>
+        <button type="button" class="tc-btn tc-sub" data-code="KeyP">休止</button>
+      </div>
+    </div>
+  </div>
+  <div id="rotate-hint" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M6 30 L2 38 L10 40" stroke-linecap="round"/><path d="M42 18 L46 10 L38 8" stroke-linecap="round"/></g></svg><span>横向きにすると大きく遊べます</span></div>
+  <script defer src="./touch.js"></script>
 </body>
 </html>
