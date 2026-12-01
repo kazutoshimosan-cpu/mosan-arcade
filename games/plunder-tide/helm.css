@@ -271,3 +271,6 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
   #touch-controls { top: 0; align-items: center; }
   .tc-cluster { transform: translateY(24px); }
 }
+
+/* 砲撃を右手側に集約（6版） */
+#touch-controls .tc-cluster .tc-row { display: flex; gap: 10px; }
