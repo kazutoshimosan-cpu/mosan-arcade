@@ -29,6 +29,11 @@
     <h1 id="game-name"><span>Plunder</span><em>Tide</em></h1>
     <p class="title-objective">Sink Navy sloops. Bank 1,500 gold at Blackwater.</p>
     <button class="action" id="start" type="button">Set sail <span aria-hidden="true">↗</span></button>
+    <div class="title-controls touch-hint" aria-label="Controls">
+      <span>◀ ▶ 舵</span>
+      <span>帆 ▲▼</span>
+      <span>砲撃ボタン</span>
+    </div>
     <div class="title-controls" aria-label="Controls">
       <span><kbd>W</kbd><kbd>S</kbd> Sails</span>
       <span><kbd>A</kbd><kbd>D</kbd> Helm</span>
@@ -95,5 +100,23 @@
   <script defer src="./src/preview-voyages.js"></script>
   <script defer src="./src/helm-instruments.js"></script>
   <script defer src="./src/captain.js"></script>
+
+  <div id="touch-controls" aria-label="Touch controls">
+    <div class="tc-cluster tc-left">
+      <button type="button" class="tc-btn tc-fire" data-code="KeyQ">左砲</button>
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyA">◀</button>
+        <button type="button" class="tc-btn" data-code="KeyD">▶</button>
+      </div>
+    </div>
+    <div class="tc-cluster tc-right">
+      <button type="button" class="tc-btn tc-fire" data-code="KeyE">右砲</button>
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyS">帆▼</button>
+        <button type="button" class="tc-btn" data-code="KeyW">帆▲</button>
+      </div>
+    </div>
+  </div>
+  <script defer src="./src/touch.js"></script>
 </body>
 </html>

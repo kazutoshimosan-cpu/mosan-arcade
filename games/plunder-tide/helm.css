@@ -190,3 +190,37 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
 @media (prefers-reduced-motion: reduce) {
   .action:active { transform: none; }
 }
+
+/* --- タッチ操作（mosan arcade版で追加） --- */
+#touch-controls { display: none; }
+.touch-hint { display: none; }
+@media (pointer: coarse) {
+  html, body { touch-action: none; overscroll-behavior: none; }
+  .touch-hint { display: flex; }
+  #touch-controls {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    justify-content: space-between; align-items: flex-end;
+    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  body[data-screen="title"] #touch-controls { display: none; }
+  .tc-cluster { display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
+  .tc-cluster.tc-right { align-items: flex-end; }
+  .tc-row { display: flex; gap: 10px; }
+  .tc-btn {
+    width: 62px; height: 62px; border-radius: 50%;
+    border: 1.5px solid rgba(216, 178, 90, .75);
+    background: rgba(8, 30, 33, .55); color: #f3e9d2;
+    font-size: 17px; font-weight: 700; letter-spacing: .02em;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tc-btn.tc-fire { width: 70px; height: 52px; border-radius: 26px; font-size: 15px; }
+  .tc-btn.tc-on { background: rgba(216, 178, 90, .8); color: #12262a; }
+}
+@media (pointer: coarse) and (max-height: 500px) {
+  .tc-btn { width: 52px; height: 52px; font-size: 15px; }
+  .tc-btn.tc-fire { width: 62px; height: 44px; font-size: 13.5px; }
+  .tc-cluster { gap: 8px; }
+  .tc-row { gap: 8px; }
+}
