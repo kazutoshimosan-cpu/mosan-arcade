@@ -274,3 +274,12 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
 
 /* 砲撃を右手側に集約（6版） */
 #touch-controls .tc-cluster .tc-row { display: flex; gap: 10px; }
+
+/* ダイナミックアイランド回避：横向き時は左右に安全余白を取る（7版） */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #touch-controls {
+    padding-left: max(58px, env(safe-area-inset-left));
+    padding-right: max(58px, env(safe-area-inset-right));
+  }
+  .tc-cluster { transform: translateY(30px); }
+}

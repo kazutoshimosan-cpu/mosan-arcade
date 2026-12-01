@@ -1,4 +1,4 @@
-const CACHE = 'plunder-tide-v2';
+const CACHE = 'plunder-tide-v3';
 const ASSETS = [
   './', './index.html', './helm.css', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-180.png',
