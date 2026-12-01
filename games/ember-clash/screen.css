@@ -10,3 +10,59 @@ button:focus-visible { outline: 2px solid #fff2d2; outline-offset: 4px; }
 #sound { top: 2%; right: 2.2%; width: 8%; height: 4.8%; }
 [hidden] { display: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- タッチ操作・P1専用（mosan arcade版で追加） --- */
+#touch-controls { display: none; }
+#rotate-hint { display: none; }
+@media (pointer: coarse) {
+  #touch-controls {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    justify-content: space-between; align-items: flex-end;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  body:not([data-phase="intro"]):not([data-phase="fight"]):not([data-phase="outro"]) #touch-controls { display: none; }
+  .tc-cluster { display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
+  .tc-cluster.tc-right { align-items: flex-end; }
+  .tc-row { display: flex; gap: 10px; }
+  #touch-controls .tc-btn {
+    position: static; width: 58px; height: 58px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 170, 80, .8);
+    background: rgba(21, 17, 34, .55); color: #ffe9c9;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #touch-controls .tc-btn.tc-wide { width: 76px; border-radius: 29px; font-size: 13.5px; }
+  #touch-controls .tc-btn.tc-special { border-color: rgba(255, 110, 80, .9); }
+  #touch-controls .tc-btn.tc-on { background: rgba(255, 170, 80, .85); color: #151122; }
+  #touch-controls .tc-btn:hover { box-shadow: none; }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate-hint {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 56; pointer-events: none;
+    background: rgba(21, 17, 34, .78); color: #ffe9c9;
+    border: 1px solid rgba(255, 170, 80, .6); border-radius: 999px;
+    padding: 8px 14px 8px 10px; font-size: 13px; font-weight: 700; white-space: nowrap;
+  }
+  #rotate-hint svg { width: 22px; height: 22px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #touch-controls .tc-btn { width: 50px; height: 50px; font-size: 14px; }
+  #touch-controls .tc-btn.tc-wide { width: 68px; border-radius: 25px; }
+  .tc-cluster { gap: 7px; }
+  .tc-row { gap: 7px; }
+}
+/* 連打ズーム防止 */
+html, body, #touch-controls, #touch-controls .tc-btn, #screen { touch-action: none; }
+
+/* ジャンプボタンのラベル折り返し防止（2版） */
+#touch-controls .tc-btn { white-space: nowrap; }
+#touch-controls .tc-btn.tc-wide { width: 88px; }
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #touch-controls .tc-btn.tc-wide { width: 82px; font-size: 12px; }
+}

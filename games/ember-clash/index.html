@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#151122">
   <title>EMBER CLASH</title>
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EMBER CLASH">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="./screen.css">
   <script defer src="./src/combat.js"></script>
   <script defer src="./src/controls.js"></script>
@@ -16,6 +22,7 @@
   <script defer src="./src/presentation.js"></script>
   <script defer src="./src/scenes.js"></script>
   <script defer src="./src/game.js"></script>
+  <script defer src="./touch.js"></script>
 </head>
 <body>
   <main id="cabinet" aria-label="Ember Clash, a local two-player fighting game">
@@ -25,5 +32,27 @@
     <p id="announce" role="status" class="visually-hidden"></p>
     <p class="visually-hidden">Player one: A and D to move, W to jump, S to guard, F to jab, G to kick, H for the special. Player two: arrow keys to move, jump and guard, K to jab, L to kick, O for the special. Press M to toggle sound and R to rematch.</p>
   </main>
+  <div id="touch-controls" aria-label="Touch controls for player one">
+    <div class="tc-cluster tc-left">
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyA" aria-label="左へ移動">◀</button>
+        <button type="button" class="tc-btn" data-code="KeyD" aria-label="右へ移動">▶</button>
+      </div>
+      <div class="tc-row">
+        <button type="button" class="tc-btn tc-wide" data-code="KeyS">ガード</button>
+      </div>
+    </div>
+    <div class="tc-cluster tc-right">
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyF">弱</button>
+        <button type="button" class="tc-btn" data-code="KeyG">強</button>
+        <button type="button" class="tc-btn tc-special" data-code="KeyH">必殺</button>
+      </div>
+      <div class="tc-row">
+        <button type="button" class="tc-btn tc-wide" data-code="KeyW">▲ ジャンプ</button>
+      </div>
+    </div>
+  </div>
+  <div id="rotate-hint" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M6 30 L2 38 L10 40" stroke-linecap="round"/><path d="M42 18 L46 10 L38 8" stroke-linecap="round"/></g></svg><span>横向きにすると大きく遊べます</span></div>
 </body>
 </html>
