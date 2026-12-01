@@ -293,3 +293,6 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
   #touch-controls { top: auto; align-items: flex-end; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
   .tc-cluster { transform: none; }
 }
+
+/* 連打ズーム防止（9版） */
+html, body, #touch-controls, .tc-btn, canvas { touch-action: none; }
