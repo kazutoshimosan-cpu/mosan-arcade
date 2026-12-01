@@ -4,3 +4,52 @@ body { display: grid; place-items: center; }
 #theatre { width: min(100vw, 160vh); aspect-ratio: 8 / 5; position: relative; }
 canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; }
 .spoken { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+
+/* --- タッチ操作（mosan arcade版で追加） --- */
+#touch-controls { display: none; }
+#rotate-hint { display: none; }
+@media (pointer: coarse) {
+  #touch-controls {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    justify-content: space-between; align-items: flex-end;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  body:not([data-screen="play"]) #touch-controls { display: none; }
+  .tc-cluster { display: flex; flex-direction: column; gap: 10px; pointer-events: auto; }
+  .tc-cluster.tc-right { align-items: flex-end; }
+  .tc-row { display: flex; gap: 10px; }
+  .tc-btn {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 1.5px solid rgba(240, 214, 160, .8);
+    background: rgba(20, 46, 48, .55); color: #f7ecd4;
+    font-size: 16px; font-weight: 700;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tc-btn.tc-wide { width: 84px; border-radius: 29px; font-size: 13.5px; }
+  .tc-btn.tc-sub { width: 52px; height: 40px; border-radius: 20px; font-size: 12.5px; align-self: center; }
+  .tc-btn.tc-on { background: rgba(240, 214, 160, .85); color: #213937; }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate-hint {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 56; pointer-events: none;
+    background: rgba(20, 46, 48, .78); color: #f7ecd4;
+    border: 1px solid rgba(240, 214, 160, .6); border-radius: 999px;
+    padding: 8px 14px 8px 10px; font-size: 13px; font-weight: 700; white-space: nowrap;
+  }
+  #rotate-hint svg { width: 22px; height: 22px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .tc-btn { width: 50px; height: 50px; font-size: 14px; }
+  .tc-btn.tc-wide { width: 76px; border-radius: 25px; }
+  .tc-btn.tc-sub { width: 48px; height: 34px; font-size: 11.5px; }
+  .tc-cluster { gap: 7px; }
+  .tc-row { gap: 7px; }
+}
+/* 連打ズーム防止 */
+html, body, #touch-controls, .tc-btn { touch-action: none; }

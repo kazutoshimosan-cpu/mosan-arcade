@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#213937">
   <title>Supper Break — A Thanksgiving Escape</title>
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Supper Break">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="game.css">
 </head>
 <body>
@@ -14,6 +20,25 @@
     <p id="instructions" class="spoken">Press Enter to start. Move with Left and Right or A and D. Jump with Up or W, hold Down or S to duck, and press Space to dash. With a mouse, steer by pointing, left click to jump, hold the right button to duck or click the middle button to dash. The controls along the bottom can also be clicked. Press H for the field guide, P to pause and M for sound.</p>
     <p id="announcer" class="spoken" role="status" aria-live="polite"></p>
   </main>
+  <div id="touch-controls" aria-label="Touch controls">
+    <div class="tc-cluster tc-left">
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyA" aria-label="左へ移動">◀</button>
+        <button type="button" class="tc-btn" data-code="KeyD" aria-label="右へ移動">▶</button>
+      </div>
+    </div>
+    <div class="tc-cluster tc-right">
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyW" aria-label="ジャンプ">▲</button>
+        <button type="button" class="tc-btn tc-wide" data-code="Space">ダッシュ</button>
+      </div>
+      <div class="tc-row">
+        <button type="button" class="tc-btn" data-code="KeyS" aria-label="しゃがむ">▼</button>
+        <button type="button" class="tc-btn tc-sub" data-code="KeyP">休止</button>
+      </div>
+    </div>
+  </div>
+  <div id="rotate-hint" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M6 30 L2 38 L10 40" stroke-linecap="round"/><path d="M42 18 L46 10 L38 8" stroke-linecap="round"/></g></svg><span>横向きにすると大きく遊べます</span></div>
   <script src="course.js"></script>
   <script src="chase.js"></script>
   <script src="scenery.js"></script>
@@ -25,5 +50,6 @@
   <script src="sound.js"></script>
   <script src="controls.js"></script>
   <script src="run.js"></script>
+  <script src="touch.js"></script>
 </body>
 </html>
