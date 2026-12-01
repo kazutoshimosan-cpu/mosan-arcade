@@ -234,3 +234,18 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
 
 /* SPEEDラベル調整（3版） */
 .tc-btn .tc-label { font-size: 10.5px; letter-spacing: .04em; white-space: nowrap; }
+
+/* 縦向き時の回転案内（4版） */
+#rotate-hint { display: none; }
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate-hint {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 56; pointer-events: none;
+    background: rgba(8, 30, 33, .72); color: #f3e9d2;
+    border: 1px solid rgba(216, 178, 90, .6); border-radius: 999px;
+    padding: 8px 14px 8px 10px; font-size: 13px; font-weight: 700; white-space: nowrap;
+    backdrop-filter: blur(3px);
+  }
+  #rotate-hint svg { width: 22px; height: 22px; }
+}
