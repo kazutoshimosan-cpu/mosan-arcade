@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14242c">
   <title>Span &amp; Smash — Gravity Yard</title>
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPAN & SMASH">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="./css/style.css">
   <script type="module" src="./js/game.js"></script>
 </head>
@@ -51,6 +57,7 @@
             <div class="mode" id="mode-label">BUILD MODE</div>
           </div>
           <canvas id="yard" width="1120" height="560" tabindex="0" aria-label="Interactive construction field" aria-describedby="tool-help">The construction field needs Canvas support.</canvas>
+          <button id="rotate-button" type="button" aria-label="配置を回転 (R)">⟳ 回転</button>
           <div class="stage-status">
             <span id="tool-help">Drag to size a beam. Ends snap together.</span>
             <span class="parts-counter">PARTS <span id="parts-count">0</span></span>
@@ -121,5 +128,6 @@
     </main>
     <noscript><p class="noscript">Enable JavaScript to enter Gravity Yard.</p></noscript>
   </div>
+  <script src="./touch.js"></script>
 </body>
 </html>

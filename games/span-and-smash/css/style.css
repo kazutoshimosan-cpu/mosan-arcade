@@ -249,3 +249,18 @@ body[data-mode='running'] .mode { color: var(--mint); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* --- タッチ補助（mosan arcade版で追加） --- */
+.stage { position: relative; }
+#rotate-button { display: none; }
+@media (pointer: coarse) {
+  #rotate-button {
+    display: block; position: absolute; right: 10px; bottom: 42px; z-index: 20;
+    min-width: 64px; height: 40px; padding: 0 12px; border-radius: 20px;
+    border: 1.5px solid var(--line); background: var(--base); color: var(--text);
+    font-size: 13px; font-weight: 700;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; opacity: .92;
+  }
+  #rotate-button.tc-on { filter: brightness(1.35); }
+}
