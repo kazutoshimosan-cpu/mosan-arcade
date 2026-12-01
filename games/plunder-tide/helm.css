@@ -283,3 +283,13 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
   }
   .tc-cluster { transform: translateY(30px); }
 }
+
+/* 配置転換：ゲージ帯は上、ボタンは下隅（8版） */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .lower-hud { inset: 46px var(--margin) auto; align-items: start; }
+  .wind-instrument { top: 46px; right: calc(var(--margin) + 160px); }
+  .bearing-notice { top: 106px; }
+  .dispatch { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); }
+  #touch-controls { top: auto; align-items: flex-end; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .tc-cluster { transform: none; }
+}
