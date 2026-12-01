@@ -2,9 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#172f35">
   <link rel="icon" href="data:,">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tideline Mail">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="instruments.css">
   <title>Tideline Air Mail • Island Flight</title>
   <script defer src="archipelago.js"></script>
@@ -13,6 +19,7 @@
   <script defer src="radio.js"></script>
   <script defer src="cockpit.js"></script>
   <script defer src="dispatch.js"></script>
+  <script defer src="touch.js"></script>
 </head>
 <body>
 <main id="console">
@@ -60,5 +67,32 @@
   </section>
   <footer><div class="controls"><span><kbd>W</kbd><kbd>S</kbd> Throttle</span><span><kbd>↑</kbd><kbd>↓</kbd> Pitch</span><span><kbd>A</kbd><kbd>D</kbd> Bank</span><span><kbd>Q</kbd><kbd>E</kbd> Rudder</span><span><kbd>SPACE</kbd> Airbrake</span><span><kbd>DRAG</kbd> Look</span></div><span class="station"><i></i> KESTREL RADIO</span></footer>
 </main>
+<div id="touch-controls" aria-label="Touch controls">
+  <div class="tc-cluster tc-left">
+    <div class="tc-row">
+      <button type="button" class="tc-btn" data-code="KeyA" aria-label="左へバンク">◀</button>
+      <button type="button" class="tc-btn" data-code="KeyD" aria-label="右へバンク">▶</button>
+    </div>
+    <div class="tc-row">
+      <button type="button" class="tc-btn tc-sub" data-code="KeyQ">左舵</button>
+      <button type="button" class="tc-btn tc-sub" data-code="KeyE">右舵</button>
+    </div>
+  </div>
+  <div class="tc-cluster tc-right">
+    <div class="tc-row">
+      <button type="button" class="tc-btn tc-stack" data-code="ArrowUp" aria-label="機首を下げて降下"><span class="tc-arrow">▲</span><span class="tc-label">降下</span></button>
+      <button type="button" class="tc-btn tc-stack" data-code="ArrowDown" aria-label="機首を上げて上昇"><span class="tc-arrow">▼</span><span class="tc-label">上昇</span></button>
+    </div>
+    <div class="tc-row">
+      <button type="button" class="tc-btn tc-sub" data-code="KeyS">出力−</button>
+      <button type="button" class="tc-btn tc-sub" data-code="KeyW">出力＋</button>
+    </div>
+    <div class="tc-row">
+      <button type="button" class="tc-btn tc-sub tc-brake" data-code="Space">ブレーキ</button>
+      <button type="button" class="tc-btn tc-sub" data-code="KeyP">休止</button>
+    </div>
+  </div>
+</div>
+<div id="rotate-hint" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M6 30 L2 38 L10 40" stroke-linecap="round"/><path d="M42 18 L46 10 L38 8" stroke-linecap="round"/></g></svg><span>横向きにすると大きく遊べます</span></div>
 </body>
 </html>
