@@ -249,3 +249,25 @@ body:not([data-screen="title"]) :is(#title-screen, .title-plate) { display: none
   }
   #rotate-hint svg { width: 22px; height: 22px; }
 }
+
+/* 横向き・低丈スマホ向けコンパクトHUD（5版） */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .masthead { inset: 8px var(--margin) auto; min-height: 36px; }
+  .chart-name { font-size: 11px; }
+  .wind-instrument { top: 52px; padding: 4px 8px 4px 5px; gap: 8px; }
+  .wind-dial { width: 26px; height: 26px; }
+  .bearing-notice { top: 52px; font-size: 11px; padding: 6px 9px; }
+  .lower-hud { bottom: calc(6px + env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 400px) minmax(108px, 148px); gap: 10px; }
+  .deck { grid-template-columns: minmax(84px, 1fr) minmax(118px, 1.3fr) minmax(84px, 1fr); }
+  .battery { grid-template-columns: 20px minmax(0, 1fr); gap: 5px; padding: 5px 6px; }
+  .battery > kbd { width: 20px; height: 22px; }
+  .battery strong { font-size: 11px; margin-top: 2px; }
+  .ship-instruments { padding: 6px 8px 5px; }
+  .ship-values strong { font-size: 14px; margin-top: 2px; }
+  .chart { padding: 5px 5px 4px; }
+  .helm-help { display: none; }
+  .dispatch { bottom: 78px; padding: 6px 9px; min-width: 0; }
+  .dispatch strong { font-size: 13px; }
+  #touch-controls { top: 0; align-items: center; }
+  .tc-cluster { transform: translateY(24px); }
+}
