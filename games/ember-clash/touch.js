@@ -1,7 +1,7 @@
 'use strict';
 // タッチ操作（プレイヤー1専用）: 画面ボタンからキーボードイベント（code）を発火し、
 // 既存の入力系にそのまま流す。対戦中だけボタンを出すため、公開状態（__ember.inspect）を監視する。
-// 注意: このゲームはローカル2人対戦専用でCPU戦はない。タッチ側はP1のみを担当する。
+// プレイヤー2はタッチ環境では cpu.js の簡易CPUが担当する（PCでは従来どおり2人対戦）。
 (() => {
   const fire = (type, code) => {
     window.dispatchEvent(new KeyboardEvent(type, {

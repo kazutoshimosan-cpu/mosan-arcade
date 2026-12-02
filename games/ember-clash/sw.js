@@ -1,10 +1,10 @@
-const CACHE = 'ember-clash-v1';
+const CACHE = 'ember-clash-v2';
 const ASSETS = [
   './', './index.html', './screen.css', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-180.png',
   './src/combat.js', './src/controls.js', './src/audio.js', './src/stage.js',
   './src/fighters.js', './src/effects.js', './src/presentation.js',
-  './src/scenes.js', './src/game.js', './touch.js',
+  './src/scenes.js', './src/game.js', './touch.js', './cpu.js',
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(
