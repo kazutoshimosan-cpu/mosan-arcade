@@ -64,7 +64,7 @@ function setEnvironment() {
   world.gravity = Number($('gravity').value);
   world.wind = windOn ? 90 : 0;
   $('gravity-value').textContent = `${(world.gravity / 760).toFixed(2)} g`;
-  $('wind').textContent = windOn ? 'Wind on' : 'Wind off';
+  $('wind').textContent = windOn ? '風 オン' : '風 オフ';
   $('wind').setAttribute('aria-pressed', String(windOn));
 }
 
@@ -105,10 +105,10 @@ function loadSite(next, showExample = false) {
 function setPlaying(on) {
   playing = on;
   accumulator = 0;
-  $('play').textContent = on ? 'Pause' : 'Play';
+  $('play').textContent = on ? '一時停止' : '▶再生';
   $('play').setAttribute('aria-pressed', String(on));
   document.body.dataset.mode = on ? 'running' : 'building';
-  $('mode-label').textContent = on ? 'Simulation live' : 'Build mode';
+  $('mode-label').textContent = on ? 'シミュレーション中' : '制作モード';
   if (!on) releaseGrab();
 }
 
@@ -146,7 +146,7 @@ function rewind() {
   $('announcement').textContent = '';
   clearEffects();
   updateReadouts();
-  notify('Rewound to your build.');
+  notify('作った状態に巻き戻しました');
 }
 
 function undo() {
@@ -159,7 +159,7 @@ function undo() {
   Object.assign(objective, previous.objective);
   clearEffects();
   updateReadouts();
-  notify('Last build edit undone.');
+  notify('最後の編集を取り消しました');
 }
 
 function updateReadouts() {
@@ -253,8 +253,8 @@ function simulate(dt) {
   if (objective.judge(world, dt, spentCharges)) {
     const best = bestScores.get(scene);
     if (!best || objective.score > best.points) bestScores.set(scene, { points: objective.score, stars: objective.stars });
-    $('announcement').textContent = `${MISSIONS[scene].title} cleared. ${objective.score} points.`;
-    notify(`${objective.score} points · ${objective.stars} ${objective.stars === 1 ? 'star' : 'stars'}`);
+    $('announcement').textContent = `${MISSIONS[scene].title} クリア！ ${objective.score}点`;
+    notify(`${objective.score}点 · 星${objective.stars}つ`);
   }
 }
 
@@ -351,7 +351,7 @@ $('wind').addEventListener('click', () => {
 $('speed')?.addEventListener('click', () => {
   speedIndex = (speedIndex + 1) % speeds.length;
   $('speed').textContent = speedLabels[speedIndex];
-  $('speed').setAttribute('aria-label', `Simulation speed: ${speeds[speedIndex]} times`);
+  $('speed').setAttribute('aria-label', `シミュレーション速度: ${speeds[speedIndex]}倍`);
   $('speed').setAttribute('aria-pressed', String(speedIndex !== 0));
 });
 

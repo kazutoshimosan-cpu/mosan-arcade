@@ -4,15 +4,15 @@ import { localPoint, worldPoint } from './physics.js';
 export const TOOL_ORDER = ['beam', 'ball', 'box', 'wheel', 'spring', 'rope', 'bomb', 'eraser', 'anchor'];
 
 export const TOOL_HINTS = {
-  beam: 'Drag end to end · snap to pins',
-  ball: 'Click to place · drag to size',
-  box: 'Click to place · R to rotate',
-  wheel: 'Place near a beam to fit an axle',
-  spring: 'Drag between two parts',
-  rope: 'Drag between two parts',
-  bomb: 'Place charges · Play starts the fuse',
-  eraser: 'Click any placed part to remove it',
-  anchor: 'Place a fixed pin anywhere',
+  beam: '端から端へドラッグ · ピンに吸着',
+  ball: 'タップで配置 · ドラッグで大きさ',
+  box: 'タップで配置 · 回転ボタンで向き変更',
+  wheel: '梁の近くに置くと車軸になります',
+  spring: '2つの部品の間をドラッグで結ぶ',
+  rope: '2つの部品の間をドラッグで結ぶ',
+  bomb: '置いて▶再生で導火線に点火',
+  eraser: '置いた部品をタップで消します',
+  anchor: 'どこにでも置ける固定ピン',
 };
 
 const LINK_TOOLS = new Set(['spring', 'rope']);

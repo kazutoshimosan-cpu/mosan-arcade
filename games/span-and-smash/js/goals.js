@@ -2,24 +2,24 @@ import { createPart } from './parts.js';
 
 export const MISSIONS = {
   yard: {
-    title: 'The play yard',
-    copy: 'A bridge, a test rig, and a drop cart. Run the yard, then rewind and make it your own.',
-    ready: 'Free build',
+    title: '自由制作ヤード',
+    copy: '橋と台車の見本がある広場。▶再生で動かして眺めてもよし、巻き戻して自分の作りたい物に作り替えてもよし。',
+    ready: '自由制作',
   },
   bridge: {
-    title: 'Bridge the gap',
-    copy: 'Drag a beam between the two sockets. Get the green test ball across and onto the landing deck.',
-    ready: 'Ball at launch',
+    title: '橋をかけろ',
+    copy: '2つの土台（丸いアンカー）の間に梁をドラッグで渡して、緑のテストボールを向こう岸の台まで運ぶ。',
+    ready: 'ボールは発射位置',
   },
   tower: {
-    title: 'Ten high',
-    copy: 'Stack ten touching crates past the striped line. Hold the stack for one second under gravity.',
-    ready: '0 / 10 crates',
+    title: 'タワー10段',
+    copy: '箱を10段、縞のラインより高く積む。重力の中で1秒保てばクリア。',
+    ready: '箱 0 / 10',
   },
   demolition: {
-    title: 'Demolition',
-    copy: 'Place up to three charges by the marked pylons. Run the test and knock all three down.',
-    ready: '0 / 3 pylons',
+    title: '解体',
+    copy: '印の柱のそばに爆弾を最大3個まで置く。▶再生で3本とも倒せばクリア。',
+    ready: '柱 0 / 3',
   },
 };
 
@@ -154,20 +154,20 @@ export class Objective {
       const ball = world.bodies.find(body => body.testBall);
       if (ball) {
         complete = ball.x > 755 && ball.y > 329 && ball.y < 385;
-        this.status = ball.y > 435 ? 'Ball in the ravine · rewind to retry'
-          : `${Math.max(0, Math.min(100, Math.round((ball.x - 239) / 5.16)))}% across`;
+        this.status = ball.y > 435 ? '谷に落ちた · 巻き戻してやり直し'
+          : `横断 ${Math.max(0, Math.min(100, Math.round((ball.x - 239) / 5.16)))}%`;
       }
     }
     if (this.scene === 'tower') {
       const stack = measureStack(world.bodies);
       this.hold = stack.atLine ? this.hold + dt : 0;
       complete = this.hold >= 1;
-      this.status = this.hold ? `Holding ${Math.min(1, this.hold).toFixed(1)} / 1.0 s` : `${Math.min(10, stack.height)} / 10 crates linked`;
+      this.status = this.hold ? `保持中 ${Math.min(1, this.hold).toFixed(1)} / 1.0秒` : `箱 ${Math.min(10, stack.height)} / 10段`;
     }
     if (this.scene === 'demolition') {
       const down = world.bodies.filter(body => body.kind === 'target' && targetDown(body)).length;
       complete = down === TARGET_X.length;
-      this.status = `${down} / 3 pylons down`;
+      this.status = `柱 ${down} / 3本 倒れた`;
     }
 
     if (complete) {
@@ -176,7 +176,7 @@ export class Objective {
       const times = { bridge: [4, 7], tower: [4, 8], demolition: [4, 8] }[this.scene];
       this.stars = this.elapsed <= times[0] ? 3 : this.elapsed <= times[1] ? 2 : 1;
       this.score = this.stars * 300 + Math.max(0, 100 - designed * 4);
-      this.status = `Cleared · ${'★'.repeat(this.stars)}${'☆'.repeat(3 - this.stars)}`;
+      this.status = `クリア · ${'★'.repeat(this.stars)}${'☆'.repeat(3 - this.stars)}`;
     }
     return this.passed;
   }

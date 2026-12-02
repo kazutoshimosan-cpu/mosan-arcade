@@ -264,3 +264,7 @@ body[data-mode='running'] .mode { color: var(--mint); }
   }
   #rotate-button.tc-on { filter: brightness(1.35); }
 }
+
+.howto { margin: 10px 14px 0; padding: 10px 14px; background: #1d3540; color: #e8f0ec;
+  border-left: 4px solid #db9e59; border-radius: 6px; font-size: 13.5px; line-height: 1.7; }
+.howto strong { color: #fae0a7; }

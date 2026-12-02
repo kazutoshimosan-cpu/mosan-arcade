@@ -1,4 +1,4 @@
-const CACHE = 'span-and-smash-v1';
+const CACHE = 'span-and-smash-v2';
 const ASSETS = [
   './', './index.html', './css/style.css', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-180.png',

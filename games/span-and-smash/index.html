@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,84 +43,85 @@
         </div>
       </div>
       <div class="simulation" aria-label="Simulation controls">
-        <button id="rewind" class="button rewind" type="button" title="Rewind to the build" aria-label="Rewind to the build">Rewind</button>
-        <button id="step" class="button step" type="button" title="Advance one step (.)">Step</button>
-        <button id="play" class="button play" type="button" aria-pressed="false" title="Play or pause (Space)">Play</button>
+        <button id="rewind" class="button rewind" type="button" title="Rewind to the build" aria-label="作った状態に巻き戻す">巻き戻し</button>
+        <button id="step" class="button step" type="button" title="1コマ進める">1コマ</button>
+        <button id="play" class="button play" type="button" aria-pressed="false" title="再生／一時停止">▶再生</button>
       </div>
     </header>
+    <div class="howto" role="note"><strong>遊び方</strong>：①下の部品を選んで、フィールドへドラッグで置く　②右上の「▶再生」で重力がかかる　③壊れたら「巻き戻し」で作り直し。課題は右の「課題」から選べます（橋・タワー・解体）。迷ったら「お手本を読み込む」が近道です。</div>
 
     <main>
       <div class="workbench">
         <section class="stage" aria-label="Construction field">
           <div class="stage-head">
-            <div class="stage-name"><span class="crosshair" aria-hidden="true">✛</span><span>CONSTRUCTION FIELD</span></div>
-            <div class="mode" id="mode-label">BUILD MODE</div>
+            <div class="stage-name"><span class="crosshair" aria-hidden="true">✛</span><span>制作フィールド</span></div>
+            <div class="mode" id="mode-label">制作モード</div>
           </div>
           <canvas id="yard" width="1120" height="560" tabindex="0" aria-label="Interactive construction field" aria-describedby="tool-help">The construction field needs Canvas support.</canvas>
           <button id="rotate-button" type="button" aria-label="配置を回転 (R)">⟳ 回転</button>
           <div class="stage-status">
-            <span id="tool-help">Drag to size a beam. Ends snap together.</span>
-            <span class="parts-counter">PARTS <span id="parts-count">0</span></span>
+            <span id="tool-help">梁はドラッグで長さを決めます。端同士は自動でくっつきます。</span>
+            <span class="parts-counter">部品 <span id="parts-count">0</span></span>
           </div>
         </section>
 
         <aside class="missions" aria-label="Yard challenges">
-          <div class="rail-head"><h2>FIELD TESTS</h2><span class="score"><span aria-hidden="true">★</span> <output id="score" aria-label="Score" aria-live="off">0</output></span></div>
+          <div class="rail-head"><h2>課題</h2><span class="score"><span aria-hidden="true">★</span> <output id="score" aria-label="Score" aria-live="off">0</output></span></div>
           <nav id="missions" class="mission-list" aria-label="Select a field test">
-            <button type="button" data-scene="yard" aria-pressed="true" class="is-active"><svg class="mission-icon" aria-hidden="true"><use href="#icon-yard"/></svg><span>Sandbox</span><span class="mission-progress" data-progress="yard" aria-hidden="true"></span></button>
-            <button type="button" data-scene="bridge" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-bridge"/></svg><span>Bridge the Gap</span><span class="mission-progress" data-progress="bridge" aria-hidden="true"></span></button>
-            <button type="button" data-scene="tower" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-tower"/></svg><span>Tower</span><span class="mission-progress" data-progress="tower" aria-hidden="true"></span></button>
-            <button type="button" data-scene="demolition" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-demo"/></svg><span>Demolition</span><span class="mission-progress" data-progress="demolition" aria-hidden="true"></span></button>
+            <button type="button" data-scene="yard" aria-pressed="true" class="is-active"><svg class="mission-icon" aria-hidden="true"><use href="#icon-yard"/></svg><span>自由制作</span><span class="mission-progress" data-progress="yard" aria-hidden="true"></span></button>
+            <button type="button" data-scene="bridge" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-bridge"/></svg><span>橋をかけろ</span><span class="mission-progress" data-progress="bridge" aria-hidden="true"></span></button>
+            <button type="button" data-scene="tower" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-tower"/></svg><span>タワー</span><span class="mission-progress" data-progress="tower" aria-hidden="true"></span></button>
+            <button type="button" data-scene="demolition" aria-pressed="false"><svg class="mission-icon" aria-hidden="true"><use href="#icon-demo"/></svg><span>解体</span><span class="mission-progress" data-progress="demolition" aria-hidden="true"></span></button>
           </nav>
           <div class="objective">
-            <h3 id="objective-title">Open construction</h3>
-            <p id="objective-copy">Drag a beam onto the field, add a ball, then press Play.</p>
-            <p class="objective-status" id="objective-status">Ready to build</p>
+            <h3 id="objective-title">まず触ってみる</h3>
+            <p id="objective-copy">梁をドラッグで置いて、ボールを乗せて、右上の「▶再生」。</p>
+            <p class="objective-status" id="objective-status">作る準備OK</p>
             <div class="sr-only" role="status" id="announcement"></div>
           </div>
-          <button class="button demo" id="demo" type="button">Load showpiece <span aria-hidden="true">↗</span></button>
+          <button class="button demo" id="demo" type="button">お手本を読み込む <span aria-hidden="true">↗</span></button>
         </aside>
       </div>
 
       <section class="tool-dock" aria-label="Construction tools">
-        <div class="tool-heading"><h2>PARTS</h2><span>Click or drag</span></div>
+        <div class="tool-heading"><h2>部品</h2><span>タップ／ドラッグで置く</span></div>
         <div id="toolbox" class="toolbox" aria-label="Select a part">
-          <button type="button" data-tool="beam" aria-pressed="true" class="is-active" title="Beam (1)"><kbd>1</kbd><svg aria-hidden="true"><use href="#icon-beam"/></svg><span>Beam</span></button>
-          <button type="button" data-tool="ball" aria-pressed="false" title="Ball (2)"><kbd>2</kbd><svg aria-hidden="true"><use href="#icon-ball"/></svg><span>Ball</span></button>
-          <button type="button" data-tool="box" aria-pressed="false" title="Box (3)"><kbd>3</kbd><svg aria-hidden="true"><use href="#icon-box"/></svg><span>Box</span></button>
-          <button type="button" data-tool="wheel" aria-pressed="false" title="Wheel (4)"><kbd>4</kbd><svg aria-hidden="true"><use href="#icon-wheel"/></svg><span>Wheel</span></button>
-          <button type="button" data-tool="spring" aria-pressed="false" title="Spring (5)"><kbd>5</kbd><svg aria-hidden="true"><use href="#icon-spring"/></svg><span>Spring</span></button>
-          <button type="button" data-tool="rope" aria-pressed="false" title="Rope (6)"><kbd>6</kbd><svg aria-hidden="true"><use href="#icon-rope"/></svg><span>Rope</span></button>
-          <button type="button" data-tool="bomb" aria-pressed="false" title="Bomb (7)"><kbd>7</kbd><svg aria-hidden="true"><use href="#icon-bomb"/></svg><span>Bomb</span></button>
-          <button type="button" data-tool="eraser" aria-pressed="false" title="Eraser (8)"><kbd>8</kbd><svg aria-hidden="true"><use href="#icon-eraser"/></svg><span>Eraser</span></button>
-          <button type="button" data-tool="anchor" aria-pressed="false" title="Anchor (9)"><kbd>9</kbd><svg aria-hidden="true"><use href="#icon-anchor"/></svg><span>Anchor</span></button>
+          <button type="button" data-tool="beam" aria-pressed="true" class="is-active" title="Beam (1)"><kbd>1</kbd><svg aria-hidden="true"><use href="#icon-beam"/></svg><span>梁</span></button>
+          <button type="button" data-tool="ball" aria-pressed="false" title="Ball (2)"><kbd>2</kbd><svg aria-hidden="true"><use href="#icon-ball"/></svg><span>ボール</span></button>
+          <button type="button" data-tool="box" aria-pressed="false" title="Box (3)"><kbd>3</kbd><svg aria-hidden="true"><use href="#icon-box"/></svg><span>箱</span></button>
+          <button type="button" data-tool="wheel" aria-pressed="false" title="Wheel (4)"><kbd>4</kbd><svg aria-hidden="true"><use href="#icon-wheel"/></svg><span>車輪</span></button>
+          <button type="button" data-tool="spring" aria-pressed="false" title="Spring (5)"><kbd>5</kbd><svg aria-hidden="true"><use href="#icon-spring"/></svg><span>バネ</span></button>
+          <button type="button" data-tool="rope" aria-pressed="false" title="Rope (6)"><kbd>6</kbd><svg aria-hidden="true"><use href="#icon-rope"/></svg><span>ロープ</span></button>
+          <button type="button" data-tool="bomb" aria-pressed="false" title="Bomb (7)"><kbd>7</kbd><svg aria-hidden="true"><use href="#icon-bomb"/></svg><span>爆弾</span></button>
+          <button type="button" data-tool="eraser" aria-pressed="false" title="Eraser (8)"><kbd>8</kbd><svg aria-hidden="true"><use href="#icon-eraser"/></svg><span>消しゴム</span></button>
+          <button type="button" data-tool="anchor" aria-pressed="false" title="Anchor (9)"><kbd>9</kbd><svg aria-hidden="true"><use href="#icon-anchor"/></svg><span>アンカー</span></button>
         </div>
         <div class="edit-controls" aria-label="Edit construction">
-          <button class="button" id="undo" type="button" title="Undo last build edit (Ctrl or Command + Z)">Undo</button>
-          <button class="button" id="clear" type="button" title="Clear placed parts">Clear</button>
+          <button class="button" id="undo" type="button" title="最後の編集を取り消す">取り消し</button>
+          <button class="button" id="clear" type="button" title="置いた部品を全部消す">全部消す</button>
         </div>
       </section>
 
       <div class="utility-bar">
         <div class="environment" aria-label="Environmental controls">
-          <label for="gravity">Gravity <output id="gravity-value" for="gravity">1.0 g</output></label>
+          <label for="gravity">重力 <output id="gravity-value" for="gravity">1.0 g</output></label>
           <input id="gravity" type="range" min="80" max="1300" step="10" value="760">
-          <button class="button wind" type="button" id="wind" aria-pressed="false">Wind off</button>
+          <button class="button wind" type="button" id="wind" aria-pressed="false">風 オフ</button>
           <button class="button speed" type="button" id="speed" title="Change simulation speed" aria-label="Simulation speed: 1 times">1×</button>
         </div>
         <details id="help" class="help">
-          <summary>Controls</summary>
+          <summary>キー操作（PC）</summary>
           <div class="help-sheet">
-            <h2>Yard controls</h2>
+            <h2>キー操作</h2>
             <dl>
-              <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Select a part</dd></div>
-              <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
-              <div><dt><kbd>.</kbd></dt><dd>Advance one step</dd></div>
-              <div><dt><kbd>R</kbd></dt><dd>Rotate placement</dd></div>
-              <div><dt><kbd>Shift</kbd></dt><dd>Place between grid points</dd></div>
-              <div><dt><kbd>Esc</kbd></dt><dd>Cancel placement</dd></div>
-              <div><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd></dt><dd>Undo a build edit</dd></div>
-              <div><dt><kbd>Drag</kbd></dt><dd>Move parts in Play</dd></div>
+              <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>部品を選ぶ</dd></div>
+              <div><dt><kbd>Space</kbd></dt><dd>再生／一時停止</dd></div>
+              <div><dt><kbd>.</kbd></dt><dd>1コマ進める</dd></div>
+              <div><dt><kbd>R</kbd></dt><dd>配置を回転</dd></div>
+              <div><dt><kbd>Shift</kbd></dt><dd>グリッドの間に置く</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>配置をやめる</dd></div>
+              <div><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd></dt><dd>編集を取り消す</dd></div>
+              <div><dt><kbd>Drag</kbd></dt><dd>再生中に部品を動かす</dd></div>
             </dl>
           </div>
         </details>
